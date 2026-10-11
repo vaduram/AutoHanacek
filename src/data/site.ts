@@ -12,7 +12,7 @@ export const firma = {
 	telefon: '+420 603 544 678',
 	telefonZobrazit: '603 544 678',
 	telefonHref: 'tel:+420603544678',
-	email: 'info@hanacekauto.cz',
+	email: 'autohanacek@seznam.cz',
 	ico: '035 93 657',
 	dic: 'CZ03593657',
 	// Sídlo podle výpisu z obchodního rejstříku (kurzy.cz, data z justice.cz k 29. 1. 2025).
