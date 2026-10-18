@@ -40,7 +40,7 @@ const maPoster = fs.existsSync(media('hero-poster.jpg'));
 
 	<nav class="nav">
 		<a href="#prezuti" class="nav__logo" aria-label={`${firma.znacka} — domů`}>
-			<Image src={logo} alt={firma.znacka} height={104} densities={[1, 2]} loading="eager" />
+			<Image src={logo} alt={firma.znacka} height={112} densities={[1, 2]} loading="eager" />
 		</a>
 		<div class="nav__right">
 			<ul class="nav__links">
@@ -262,8 +262,10 @@ const maPoster = fs.existsSync(media('hero-poster.jpg'));
 	}
 
 	.nav__logo img {
-		height: 52px;
+		display: block;
+		height: 56px;
 		width: auto;
+		border-radius: 6px;
 	}
 
 	.nav__right {
@@ -670,7 +672,7 @@ const maPoster = fs.existsSync(media('hero-poster.jpg'));
 		}
 
 		.nav__logo img {
-			height: 38px;
+			height: 44px;
 		}
 	}
 
