@@ -4,7 +4,7 @@ import path from 'node:path';
 import { Image } from 'astro:assets';
 import logo from '../assets/logo.png';
 import { verejne } from '../lib/cesta';
-import { firma, hero, navigace, rezervacePanel, titulek } from '../data/site';
+import { firma, hero, navigace, prodlouzenaDoba, rezervacePanel, titulek } from '../data/site';
 
 const media = (s: string) => path.join(process.cwd(), 'public', 'media', s);
 const maVideo = fs.existsSync(media('hero.mp4'));
@@ -75,7 +75,10 @@ const maPoster = fs.existsSync(media('hero-poster.jpg'));
 
 			<p class="hero__sezona" data-rvc>
 				<span class="hero__sezona-tag">{hero.sezonaStitek}</span>
-				<span set:html={hero.sezona} />
+				<span>
+					<Fragment set:html={hero.sezona} />
+					<span class="hero__doba" data-sezona set:html={prodlouzenaDoba.oznameni} />
+				</span>
 			</p>
 
 			<dl class="hero__cisla" data-rvc>
@@ -382,6 +385,17 @@ const maPoster = fs.existsSync(media('hero-poster.jpg'));
 	.hero__sezona :global(strong) {
 		color: var(--acc);
 		font-weight: 700;
+	}
+
+	.hero__doba {
+		display: block;
+		margin-top: 8px;
+		padding-top: 8px;
+		border-top: 1px solid rgba(255, 255, 255, 0.14);
+	}
+
+	.hero__doba :global(strong) {
+		white-space: nowrap;
 	}
 
 	.hero__sezona-tag {

@@ -1,7 +1,7 @@
 ---
 import PhotoSlot from './PhotoSlot.astro';
 import { verejne } from '../lib/cesta';
-import { firma, kdeJsme, oteviraciDoba } from '../data/site';
+import { firma, kdeJsme, oteviraciDoba, prodlouzenaDoba } from '../data/site';
 
 const [vsedni, ...ostatni] = oteviraciDoba;
 const { mapa, majitel, hodiny } = kdeJsme;
@@ -42,13 +42,22 @@ const { mapa, majitel, hodiny } = kdeJsme;
 		<aside class="kde__panel kde__hodiny" data-rvc aria-labelledby="kde-hodiny-nadpis">
 			<div class="kde__hlava">
 				<h3 id="kde-hodiny-nadpis">{hodiny.nadpis}</h3>
-				<p class="kde__stav" data-stav={JSON.stringify(oteviraciDoba)} hidden>
+				<p
+					class="kde__stav"
+					data-stav={JSON.stringify(oteviraciDoba)}
+					data-pneu={JSON.stringify({ od: prodlouzenaDoba.od, do: prodlouzenaDoba.do, zavira: prodlouzenaDoba.zavira })}
+					hidden
+				>
 					<i></i><span></span>
 				</p>
 			</div>
 			<p class="kde__den">{vsedni.den}</p>
 			<p class="kde__cas">{vsedni.cas}</p>
 			<dl class="kde__dny">
+				<div class="kde__pneu" data-sezona>
+					<dt>{prodlouzenaDoba.radek.den}</dt>
+					<dd>{prodlouzenaDoba.radek.cas}</dd>
+				</div>
 				{
 					ostatni.map((d) => (
 						<div>
@@ -110,6 +119,7 @@ const { mapa, majitel, hodiny } = kdeJsme;
 	const stav = document.querySelector<HTMLElement>('[data-stav]');
 	if (stav) {
 		const rozpis: Den[] = JSON.parse(stav.dataset.stav!);
+		const pneu: { od: string; do: string; zavira: number } = JSON.parse(stav.dataset.pneu!);
 		const casti = new Intl.DateTimeFormat('en-GB', {
 			timeZone: 'Europe/Prague',
 			year: 'numeric',
@@ -127,6 +137,8 @@ const { mapa, majitel, hodiny } = kdeJsme;
 		const svatekZa = (dni: number) => jeSvatek(dnesUtc + dni * DEN_MS);
 		const pro = (d: number) => rozpis.find((r) => r.dny.includes(d));
 		const dnes = pro(den);
+		const dnesIso = `${cast('year')}-${cast('month').padStart(2, '0')}-${cast('day').padStart(2, '0')}`;
+		const pneuDo = dnesIso >= pneu.od && dnesIso <= pneu.do ? pneu.zavira : undefined;
 
 		let text = '';
 		let otevreno = false;
@@ -135,6 +147,9 @@ const { mapa, majitel, hodiny } = kdeJsme;
 		} else if (dnes?.otevira !== undefined && dnes.zavira !== undefined && hodina >= dnes.otevira && hodina < dnes.zavira) {
 			otevreno = true;
 			text = `Teď otevřeno · do ${dnes.zavira}:00`;
+		} else if (pneuDo !== undefined && dnes?.zavira !== undefined && hodina >= dnes.zavira && hodina < pneuDo) {
+			otevreno = true;
+			text = `Pneuservis otevřen · do ${pneuDo}:00`;
 		} else if (dnes?.otevira !== undefined && hodina < dnes.otevira) {
 			text = `Zavřeno · otevíráme v ${dnes.otevira}:00`;
 		} else if (dnes && dnes.otevira === undefined && dnes.cas !== 'zavřeno') {
@@ -437,6 +452,15 @@ const { mapa, majitel, hodiny } = kdeJsme;
 		margin: 0;
 		font-family: var(--font-mono);
 		text-align: right;
+	}
+
+	.kde__dny .kde__pneu {
+		color: var(--hero-ink);
+	}
+
+	.kde__pneu dd {
+		color: var(--acc);
+		white-space: nowrap;
 	}
 
 	.kde__odtah {

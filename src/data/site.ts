@@ -39,6 +39,19 @@ export const oteviraciDoba = [
 	{ den: 'Svátky', cas: 'většinou zavřeno, volejte předem', dny: [] as number[] },
 ];
 
+/**
+ * Prodloužená doba pneuservisu v sezóně přezouvání (zadal majitel 18. 10. 2026).
+ * Data jsou pražská, `do` včetně. Po něm se oznámení samo schová (Base.astro)
+ * a stav „Teď otevřeno" počítá zase jen s běžnou dobou.
+ */
+export const prodlouzenaDoba = {
+	od: '2026-10-19',
+	do: '2026-11-27',
+	zavira: 17,
+	oznameni: 'Od 19.&nbsp;10. do 27.&nbsp;11. má pneuservis otevřeno <strong>7:00–17:00</strong>.',
+	radek: { den: 'Pneuservis 19. 10.–27. 11.', cas: '7:00–17:00' },
+};
+
 /** Externí rezervační kalendář SmartServis (PneuB2B). */
 export const rezervace = {
 	url: 'https://hanacekauto.rezervaceservisu.cz/',

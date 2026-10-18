@@ -396,3 +396,7 @@ a {
 	white-space: nowrap;
 	border: 0;
 }
+
+.po-sezone [data-sezona] {
+	display: none !important;
+}
