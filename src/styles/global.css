@@ -13,6 +13,9 @@
 	--grey: #808285;
 	--acc: #1e88e0;
 	--accink: #06131d;
+	--logo-linka: #aab2b9;
+	--logo-jmeno: #1e88e0;
+	--logo-podtitul: #eef1f4;
 
 	/* hero má vlastní tmavou paletu v obou tématech */
 	--hero-ink: #f6f3ee;
@@ -39,6 +42,9 @@
 	--ink: #14171a;
 	--mut: #515a61;
 	--grey: #6d7073;
+	--logo-linka: #8c949b;
+	--logo-jmeno: #1d4a8f;
+	--logo-podtitul: #3a4047;
 	color-scheme: light;
 }
 
@@ -51,6 +57,9 @@
 		--ink: #14171a;
 		--mut: #515a61;
 		--grey: #6d7073;
+		--logo-linka: #8c949b;
+		--logo-jmeno: #1d4a8f;
+		--logo-podtitul: #3a4047;
 		color-scheme: light;
 	}
 }

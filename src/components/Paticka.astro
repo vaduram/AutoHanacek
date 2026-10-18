@@ -1,6 +1,5 @@
 ---
-import { Image } from 'astro:assets';
-import logo from '../assets/logo.png';
+import Logo from './Logo.astro';
 import { verejne } from '../lib/cesta';
 import { firma, oteviraciDoba } from '../data/site';
 ---
@@ -8,7 +7,7 @@ import { firma, oteviraciDoba } from '../data/site';
 <footer id="kontakt">
 	<div class="wrap paticka">
 		<div class="paticka__znacka">
-			<Image src={logo} alt={firma.znacka} height={88} densities={[1, 2]} />
+			<Logo />
 			<p>
 				{firma.nazev}<br />
 				{firma.ulice}<br />
@@ -59,9 +58,8 @@ import { firma, oteviraciDoba } from '../data/site';
 		border-bottom: 1px solid var(--line);
 	}
 
-	.paticka__znacka img {
-		height: 44px;
-		width: auto;
+	.paticka__znacka :global(.logo) {
+		height: 48px;
 		margin-bottom: 20px;
 	}
 
