@@ -118,9 +118,9 @@ export const hero = {
 	perexMobil: 'Pneuservis, brzdy, klimatizace, turba, automaty, STK i odtah nonstop.',
 	sezonaStitek: 'Právě teď',
 	sezona:
-		'Sezóna přezutí — 4 kola i s vyvážením <strong>od 1 100 Kč</strong>. ' +
+		'Sezóna přezutí — 4 kola i s vyvážením <strong>od 1 000 Kč</strong>. ' +
 		'Pneuservis si objednáte online vpravo, ostatní práce telefonicky.',
-	sezonaMobil: 'Přezutí 4 kol s vyvážením <strong>od 1 100 Kč</strong>',
+	sezonaMobil: 'Přezutí 4 kol s vyvážením <strong>od 1 000 Kč</strong>',
 	/**
 	 * Čísla v hero pásu. Počty aut a zákazníků zadány 4. 10. 2026.
 	 *
@@ -532,6 +532,6 @@ export const nenalezeno = {
 export const seo = {
 	titulek: 'Hanáček Auto — autoservis a pneuservis, Moravský Písek',
 	popis:
-		'Autoservis a pneuservis v Moravském Písku. Přezutí od 1 100 Kč s vyvážením v ceně, ' +
+		'Autoservis a pneuservis v Moravském Písku. Přezutí od 1 000 Kč s vyvážením v ceně, ' +
 		'klimatizace, turbodmychadla, olej v automatu, odtah nonstop. Objednejte se online.',
 };
