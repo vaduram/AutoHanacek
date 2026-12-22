@@ -1,0 +1,46 @@
+---
+import { dovolena } from '../data/site';
+---
+
+<aside class="dovolena" data-dovolena aria-label={dovolena.stitek}>
+	<p class="wrap dovolena__obsah">
+		<span class="dovolena__stitek">{dovolena.stitek}</span>
+		<span set:html={dovolena.oznameni} />
+	</p>
+</aside>
+
+<style>
+	.dovolena {
+		background: var(--acc);
+		color: var(--accink);
+	}
+
+	.dovolena__obsah {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-wrap: wrap;
+		gap: 6px 14px;
+		padding-block: 11px;
+		font-weight: 500;
+		font-size: 16px;
+		line-height: 1.4;
+		text-align: center;
+	}
+
+	.dovolena__obsah :global(strong) {
+		font-weight: 700;
+	}
+
+	.dovolena__stitek {
+		flex: none;
+		font-family: var(--font-display);
+		font-weight: 700;
+		font-size: 12px;
+		letter-spacing: 0.2em;
+		text-transform: uppercase;
+		color: var(--acc);
+		background: var(--accink);
+		padding: 5px 9px;
+	}
+</style>

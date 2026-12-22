@@ -1,7 +1,7 @@
 ---
 import PhotoSlot from './PhotoSlot.astro';
 import { verejne } from '../lib/cesta';
-import { firma, kdeJsme, oteviraciDoba, prodlouzenaDoba } from '../data/site';
+import { dovolena, firma, kdeJsme, oteviraciDoba, prodlouzenaDoba } from '../data/site';
 
 const [vsedni, ...ostatni] = oteviraciDoba;
 const { mapa, majitel, hodiny } = kdeJsme;
@@ -46,6 +46,8 @@ const { mapa, majitel, hodiny } = kdeJsme;
 					class="kde__stav"
 					data-stav={JSON.stringify(oteviraciDoba)}
 					data-pneu={JSON.stringify({ od: prodlouzenaDoba.od, do: prodlouzenaDoba.do, zavira: prodlouzenaDoba.zavira })}
+					data-dovolena-od={dovolena.od}
+					data-dovolena-do={dovolena.do}
 					hidden
 				>
 					<i></i><span></span>
@@ -54,7 +56,11 @@ const { mapa, majitel, hodiny } = kdeJsme;
 			<p class="kde__den">{vsedni.den}</p>
 			<p class="kde__cas">{vsedni.cas}</p>
 			<dl class="kde__dny">
-				<div class="kde__pneu" data-sezona>
+				<div class="kde__zvyrazneni" data-dovolena>
+					<dt>{dovolena.radek.den}</dt>
+					<dd>{dovolena.radek.cas}</dd>
+				</div>
+				<div class="kde__zvyrazneni" data-sezona>
 					<dt>{prodlouzenaDoba.radek.den}</dt>
 					<dd>{prodlouzenaDoba.radek.cas}</dd>
 				</div>
@@ -139,10 +145,19 @@ const { mapa, majitel, hodiny } = kdeJsme;
 		const dnes = pro(den);
 		const dnesIso = `${cast('year')}-${cast('month').padStart(2, '0')}-${cast('day').padStart(2, '0')}`;
 		const pneuDo = dnesIso >= pneu.od && dnesIso <= pneu.do ? pneu.zavira : undefined;
+		const dovOd = stav.dataset.dovolenaOd!;
+		const dovDo = stav.dataset.dovolenaDo!;
+		const datum = (iso: string) => `${Number(iso.slice(8, 10))}. ${Number(iso.slice(5, 7))}.`;
+		const naDovolene = (dni: number) => {
+			const iso = new Date(dnesUtc + dni * DEN_MS).toISOString().slice(0, 10);
+			return iso >= dovOd && iso <= dovDo;
+		};
 
 		let text = '';
 		let otevreno = false;
-		if (svatekZa(0)) {
+		if (naDovolene(0)) {
+			text = `Zavřeno · dovolená do ${datum(dovDo)}`;
+		} else if (svatekZa(0)) {
 			text = 'Dnes svátek · raději zavolejte';
 		} else if (dnes?.otevira !== undefined && dnes.zavira !== undefined && hodina >= dnes.otevira && hodina < dnes.zavira) {
 			otevreno = true;
@@ -160,7 +175,9 @@ const { mapa, majitel, hodiny } = kdeJsme;
 				const p = pro(d);
 				if (p?.otevira === undefined) continue;
 				const kdy = i === 1 ? 'zítra' : `v ${DNY_V[d]}`;
-				text = svatekZa(i)
+				text = naDovolene(i)
+					? `Zavřeno · dovolená ${datum(dovOd)}–${datum(dovDo)}`
+					: svatekZa(i)
 					? `Zavřeno · ${kdy} svátek, raději zavolejte`
 					: `Zavřeno · otevíráme ${kdy} v ${p.otevira}:00`;
 				break;
@@ -454,11 +471,11 @@ const { mapa, majitel, hodiny } = kdeJsme;
 		text-align: right;
 	}
 
-	.kde__dny .kde__pneu {
+	.kde__dny .kde__zvyrazneni {
 		color: var(--hero-ink);
 	}
 
-	.kde__pneu dd {
+	.kde__zvyrazneni dd {
 		color: var(--acc);
 		white-space: nowrap;
 	}

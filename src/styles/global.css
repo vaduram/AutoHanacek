@@ -406,6 +406,7 @@ a {
 	border: 0;
 }
 
-.po-sezone [data-sezona] {
+.po-sezone [data-sezona],
+.po-dovolene [data-dovolena] {
 	display: none !important;
 }

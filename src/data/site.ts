@@ -52,6 +52,20 @@ export const prodlouzenaDoba = {
 	radek: { den: 'Pneuservis 19. 10.–27. 11.', cas: '7:00–17:00' },
 };
 
+/**
+ * Dovolená, kdy dílna nepracuje (zadáno 22. 12. 2026). Data jsou pražská, `do` včetně.
+ * Po něm se pruh nahoře i řádek v otevírací době samy schovají (Base.astro)
+ * a stav „Teď otevřeno" počítá zase s běžnou dobou. Na příští dovolenou
+ * stačí přepsat data a texty.
+ */
+export const dovolena = {
+	od: '2026-12-18',
+	do: '2027-01-04',
+	stitek: 'Dovolená',
+	oznameni: 'Od 18.&nbsp;12. do 4.&nbsp;1. máme volno a <strong>nepracujeme</strong>.',
+	radek: { den: 'Dovolená 18. 12.–4. 1.', cas: 'nepracujeme' },
+};
+
 /** Externí rezervační kalendář SmartServis (PneuB2B). */
 export const rezervace = {
 	url: 'https://hanacekauto.rezervaceservisu.cz/',

@@ -8,8 +8,9 @@ import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/ibm-plex-mono/500.css';
 import '../styles/global.css';
 
+import Dovolena from '../components/Dovolena.astro';
 import { verejne } from '../lib/cesta';
-import { firma, prodlouzenaDoba, seo } from '../data/site';
+import { dovolena, firma, prodlouzenaDoba, seo } from '../data/site';
 
 interface Props {
 	titulek?: string;
@@ -78,9 +79,10 @@ const jsonLd = {
 		</script>
 
 		{/* Ještě před vykreslením, ať prošlé oznámení ani na chvíli neblikne. */}
-		<script is:inline define:vars={{ konec: prodlouzenaDoba.do }}>
+		<script is:inline define:vars={{ konec: prodlouzenaDoba.do, konecDovolene: dovolena.do }}>
 			var dnes = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Prague' }).format(new Date());
 			if (dnes > konec) document.documentElement.classList.add('po-sezone');
+			if (dnes > konecDovolene) document.documentElement.classList.add('po-dovolene');
 		</script>
 
 		<script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
@@ -88,6 +90,7 @@ const jsonLd = {
 	<body>
 		<a href="#obsah" class="visually-hidden">Přeskočit na obsah</a>
 		<div class="progress" aria-hidden="true"><i></i></div>
+		<Dovolena />
 		<slot />
 
 		<script>
